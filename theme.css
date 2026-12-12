@@ -1,0 +1,103 @@
+/* 도트풍 · 밝은 자연 & 아케이드 격투 테마 */
+:root{--bg:#bfe8ff;--panel:#fff8e1;--panel2:#ffefc2;--line:#5a3b22;--muted:#7a6a55;--text:#3b2a1a;--cyan:#2f9e57;--blue:#3b86d6;--pink:#e8576b;--lime:#f2b632;--font:'Galmuri11','Pretendard',sans-serif;--display:'Galmuri9','Galmuri11',monospace}
+html{background:#bfe8ff}
+body{background:linear-gradient(#8fd2ff 0,#e8f8ff 55%,#c9ec9a 100%) fixed;font-family:var(--font);image-rendering:pixelated}
+.page-noise{display:none}
+img,canvas{image-rendering:pixelated}
+.topbar{border-bottom:4px solid var(--line)}
+.brand-mark{border:3px solid var(--line);border-radius:0;background:#fff8e1;color:var(--text);box-shadow:3px 3px 0 var(--line)}
+.top-actions{display:flex;align-items:center;gap:10px}
+.sound-btn{font-family:var(--font);font-size:12px;font-weight:700;padding:5px 10px;background:#ffe9a8;color:#5a3b22;border:2px solid var(--line);cursor:pointer;box-shadow:2px 2px 0 var(--line)}
+.sound-btn[aria-pressed="false"]{background:#e7dfd0;color:#8a7a62;box-shadow:none}
+.top-status,.footer,.footer b{color:#6b5a45}
+.eyebrow{color:#2f9e57;letter-spacing:1px}
+.hero h1{letter-spacing:-1px;font-weight:700}.hero h1 span{color:#2f9e57;text-shadow:3px 3px 0 #fff8e1}
+.hero-desc,.select-help,.hint,.guide-step p,.message,.room-meta,.game-bottomline,.fighter-info small,.match-clock small,.stick-area,.overlay-card p:not(.eyebrow),.result-panel p:not(.eyebrow){color:#6b5a45}
+.hero-glow{background:radial-gradient(circle,rgba(255,243,168,.9),rgba(255,243,168,0) 68%)}
+.panel,.scoreboard,.result-panel{background:#fff8e1;border:4px solid var(--line);border-radius:0;box-shadow:6px 6px 0 rgba(90,59,34,.35)}
+.panel h2,.field-label,.room-meta b,.match-clock strong,.fighter-info b{color:var(--text)}
+.step-tag,.selected-tag{color:#5a3b22;background:#ffe9a8;border:2px solid var(--line);border-radius:0}
+.field{background:#fff;color:var(--text);border:3px solid var(--line);border-radius:0}
+.field::placeholder{color:#a8977f}
+.btn{border-radius:0;font-family:var(--font);font-weight:700}
+.btn-primary{background:#5cc45e;color:#173a1a;border:3px solid #2e6b34;box-shadow:0 4px 0 #2e6b34}
+.btn-secondary{background:#ffe08a;color:#5a3b22;border:3px solid #b8862b;box-shadow:0 4px 0 #b8862b}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.message.error{color:#d03b57}.message.good{color:#2a8a4f}
+.guide-step>span{color:#2f9e57;background:#e1f6cf;border:2px solid #7bd34f;border-radius:0}
+.mini-note{color:#5a3b22;background:#fff0b8;border:2px dashed #b8862b;border-radius:0}
+.pokemon-card{background:#fff;border:3px solid #d7bf93;border-radius:0;color:var(--text)}
+.pokemon-card:hover{background:#f2fbe4;border-color:#7bd34f}
+.pokemon-card.selected{background:#d8f5c2;border-color:#2e8f4a;box-shadow:3px 3px 0 #2e8f4a}
+.pokemon-card.selected:after{color:#1f6b36}
+
+.fighter-stats{margin-top:10px;margin-bottom:14px;padding:10px 12px;background:#fff;border:3px solid #d7bf93;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:12px;color:var(--text)}
+.stat-head{grid-column:1 / -1;display:flex;justify-content:space-between;align-items:center;border-bottom:2px dashed #e6d6b8;padding-bottom:5px;margin-bottom:2px;gap:8px;flex-wrap:wrap}
+.stat-head b{font-size:13px}.stat-head span{color:#2f9e57;font-weight:700;font-size:11px}
+.stat-row{display:flex;align-items:center;gap:8px}
+.stat-row span{width:34px;color:#7a6a55;font-weight:700}
+.stat-bar{flex:1;height:10px;background:#efe4ce;border:2px solid var(--line)}
+.stat-bar i{display:block;height:100%;background:#5cc45e}
+
+.stage-select-box{margin-bottom:14px}
+.stage-pills{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
+.stage-btn{font-family:var(--font);font-size:11px;font-weight:700;padding:8px 4px;background:#fff;color:#5a3b22;border:2px solid #d7bf93;cursor:pointer;text-align:center;line-height:1.25}
+.stage-btn:hover{background:#f2fbe4;border-color:#7bd34f}
+.stage-btn.selected{background:#ffe08a;border-color:var(--line);box-shadow:2px 2px 0 var(--line)}
+@media (max-width:640px){.stage-pills{grid-template-columns:repeat(3,1fr)}}
+
+.electric{color:#b88a00}.fire{color:#d8542a}.water{color:#2f7fd1}.grass{color:#2f8f4a}.normal{color:#7a6f5f}.ghost{color:#7d55c9}.steel{color:#4e7d96}
+.type-legend{border-top:3px dashed #d7bf93}
+.live-pill{color:#1f6b36;background:#d8f5c2;border:2px solid #2e8f4a;border-radius:0}
+.round-pill{padding:3px 8px;background:#ffe9a8;border:2px solid var(--line);color:#5a3b22;font-weight:700;font-size:12px}
+.stage-pill{padding:3px 8px;background:#e3f3ff;border:2px solid #3b86d6;color:#215a9c;font-weight:700;font-size:11px}
+.copy-btn,.leave-btn{color:#5a3b22;border:2px solid var(--line);border-radius:0;background:#ffe9a8}
+.copy-btn:hover,.leave-btn:hover{color:#3b2a1a;background:#ffd35a}
+
+.arcade-hud{background:linear-gradient(180deg,#fff9e6 0,#ffefc2 100%)}
+.fighter-avatar{border-radius:0}
+.avatar-blue,.fighter-left .fighter-avatar{background:#d6ecff;border:3px solid #3b86d6;color:#3b86d6}
+.avatar-pink,.fighter-right .fighter-avatar{background:#ffdbe0;border:3px solid #e8576b;color:#e8576b}
+.fighter-title-row{display:flex;align-items:center;gap:8px}
+.fighter-title-row.align-right{justify-content:flex-end}
+.round-pips{display:inline-flex;gap:4px}
+.round-pips i{display:inline-block;width:12px;height:12px;background:#e4d5b7;border:2px solid var(--line)}
+.round-pips i.won{background:#f2b632;box-shadow:0 0 8px rgba(242,182,50,.9)}
+
+.health-track{position:relative;background:#3b2a1a;border:3px solid var(--line);border-radius:0;height:18px;overflow:hidden}
+.health-trail{position:absolute;top:0;bottom:0;left:0;width:100%;background:#ffe066;transition:width .55s ease-out}
+.fighter-right .health-trail{left:auto;right:0}
+.health-fill{position:relative;z-index:1;border-radius:0;height:100%;display:block;transition:width .12s linear}
+.blue-fill{background:repeating-linear-gradient(90deg,#3b86d6 0 6px,#2f6fb8 6px 8px)}
+.pink-fill{background:repeating-linear-gradient(90deg,#ff6f86 0 6px,#e0485f 6px 8px)}
+
+.sub-bars{display:flex;gap:8px;margin-top:6px;align-items:center}
+.sub-bars.align-right{flex-direction:row-reverse}
+.ex-wrap,.guard-wrap{display:flex;align-items:center;gap:4px}
+.ex-wrap{flex:2}.guard-wrap{flex:1.2}
+.bar-tag{font-size:9px;font-weight:800;color:#5a3b22;letter-spacing:.3px}
+.ex-track,.guard-track{flex:1;height:9px;background:#e4d5b7;border:2px solid var(--line);overflow:hidden}
+.ex-fill{display:block;height:100%;width:0%;background:linear-gradient(90deg,#f59e0b,#ffd84d);transition:width .15s}
+.ex-fill.ready{background:linear-gradient(90deg,#ff5e7e,#ffd84d);box-shadow:0 0 8px #ffd84d}
+.guard-fill{display:block;height:100%;width:100%;background:#6fa8ff;transition:width .12s}
+.guard-fill.low{background:#e8576b}
+
+.match-clock span{color:#c9a46a}
+.arena-frame{background:#8fd2ff;border:4px solid var(--line);border-radius:0;box-shadow:6px 6px 0 rgba(90,59,34,.35)}
+.arena-overlay{background:rgba(255,248,225,.82);backdrop-filter:none}
+#overlayTitle{color:#e8576b!important;font-family:var(--display)!important;text-shadow:2px 2px 0 #fff}
+.overlay-card .eyebrow{color:#2f9e57}
+.waiting-pulse i{background:#2f9e57;border-radius:0}
+.game-toast{background:#3b2a1a;color:#fff8e1;border:3px solid #fff8e1;border-radius:0;font-family:var(--font)}
+kbd{background:#fff;color:#3b2a1a;border:2px solid var(--line);border-radius:0;box-shadow:0 2px 0 var(--line)}
+.stick-base{background:rgba(255,248,225,.7);border:4px solid var(--line);border-radius:0}
+.stick-knob{background:#ffd35a;border:4px solid var(--line);border-radius:0}
+.mobile-action-group{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.action-btn{border:4px solid #3b2a1a;border-radius:0;color:#fff;box-shadow:0 4px 0 #3b2a1a;text-shadow:2px 2px 0 rgba(0,0,0,.35);font-family:var(--font)}
+.evade-btn{background:#4ecdc4}.dash-btn{background:#6fa8ff}.special-btn{background:#c58bff}.attack-btn{background:#ff7a6b}
+.special-btn.ex-ready{background:#ffb830;border-color:#7a3d00;animation:pulseEx .8s infinite alternate}
+@keyframes pulseEx{from{filter:brightness(1)}to{filter:brightness(1.22)}}
+.action-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3b2a1a}
+.result-panel h2{color:#e8576b}
+.footer{border-top:3px dashed #d7bf93}
+.cpu-row{margin-top:16px;padding-top:14px;border-top:3px dashed #d7bf93}.cpu-row .field-label small{color:#8a7a62;font-weight:400}.cpu-buttons{display:flex;gap:8px}.cpu-btn{flex:1;padding:10px 0}
