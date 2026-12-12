@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101321">
-  <meta name="description" content="포켓몬을 선택하고 친구와 실시간으로 대결하는 팬메이드 2인 온라인 아레나 게임">
-  <title>POKÉ//DUEL - Monster Fight Online</title>
+  <meta name="description" content="포켓몬을 선택하고 친구들과 최대 4인까지 실시간 대난투를 즐기는 팬메이드 아레나 게임">
+  <title>POKÉ//DUEL - 4P Brawl Online</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Pretendard:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -23,21 +23,21 @@
         <span class="brand-name">POKÉ<span>//</span>DUEL</span>
       </a>
       <div class="top-actions">
-        <button id="soundToggle" class="sound-btn" type="button" aria-pressed="true" title="효과음 켜기/끄기">SFX ON</button>
+        <button id="soundToggle" class="sound-btn" type="button" aria-pressed="true" title="효과음·BGM 켜기/끄기">SFX ON</button>
         <div class="top-status"><span class="status-dot"></span><span id="connectionLabel">OFFLINE LOBBY</span></div>
       </div>
     </header>
 
     <section class="hero" id="top">
       <div class="hero-copy">
-        <p class="eyebrow">ARCADE FIGHTER · ONLINE 1 VS 1</p>
-        <h1>파트너를 선택하고,<br><span>아레나를 제패하라.</span></h1>
-        <p class="hero-desc">3판 2선승 아케이드 격투! 4종의 랜덤 스테이지 구조물과<br>대시·가드 브레이크·콤보 캔슬·EX 필살기로 승부를 가려보세요.</p>
+        <p class="eyebrow">SMASH BRAWL · ONLINE 2 TO 4 PLAYERS</p>
+        <h1>파트너를 선택하고,<br><span>4인 난투를 제패하라.</span></h1>
+        <p class="hero-desc">최대 4인 대난투 스톡 배틀! 4종의 랜덤 스테이지 기믹과<br>대시·가드 브레이크·콤보 캔슬·EX 필살기로 최후의 생존자가 되세요.</p>
       </div>
       <div class="hero-pokemon" aria-hidden="true">
         <div class="hero-glow"></div>
         <img id="heroImg" alt="">
-        <span class="hero-vs">VS</span>
+        <span class="hero-vs">BRAWL</span>
       </div>
     </section>
 
@@ -59,22 +59,32 @@
           <div class="stage-pills" id="stageGrid" role="group" aria-label="스테이지 선택"></div>
         </div>
 
-        <div class="field-row-label"><label class="field-label" for="roomCode">방 코드</label><span class="hint">4~8자리 영문·숫자</span></div>
+        <div class="field-row-label"><label class="field-label" for="roomCode">방 코드</label><span class="hint">4~8자리 영문·숫자 (최대 4명)</span></div>
         <input id="roomCode" class="field room-field" type="text" maxlength="8" placeholder="예: PIKA25" autocomplete="off" spellcheck="false">
         <div class="button-row">
           <button id="createRoom" class="btn btn-primary" type="button">새 방 만들기 <span>↗</span></button>
           <button id="joinRoom" class="btn btn-secondary" type="button">코드로 입장</button>
         </div>
-        <div class="cpu-row"><span class="field-label">CPU와 연습 대전 <small>(서버 연결 없이 바로 시작)</small></span><div class="cpu-buttons"><button class="btn btn-secondary cpu-btn" data-level="easy" type="button">EASY</button><button class="btn btn-secondary cpu-btn" data-level="normal" type="button">NORMAL</button><button class="btn btn-secondary cpu-btn" data-level="hard" type="button">HARD</button></div></div>
+        <div class="cpu-row">
+          <div class="cpu-head">
+            <span class="field-label">CPU와 대난투 연습 <small>(서버 연결 없이 바로 시작)</small></span>
+            <div class="cpu-count-pills" id="cpuCountGrid" role="group" aria-label="참가 인원">
+              <button class="cpu-count-btn" data-count="2" type="button">2인</button>
+              <button class="cpu-count-btn" data-count="3" type="button">3인</button>
+              <button class="cpu-count-btn selected" data-count="4" type="button">4인</button>
+            </div>
+          </div>
+          <div class="cpu-buttons"><button class="btn btn-secondary cpu-btn" data-level="easy" type="button">EASY</button><button class="btn btn-secondary cpu-btn" data-level="normal" type="button">NORMAL</button><button class="btn btn-secondary cpu-btn" data-level="hard" type="button">HARD</button></div>
+        </div>
         <p id="lobbyMessage" class="message" role="status">실시간 대전을 하려면 Supabase 연결 설정이 필요해. 설정 방법은 README를 확인해.</p>
       </article>
 
       <article class="panel how-panel">
-        <p class="eyebrow">ARCADE GUIDE</p><h2>격투 시스템 &amp; 스테이지 기믹</h2>
-        <div class="guide-step"><span>01</span><div><b>3판 2선승 &amp; 아케이드 콤보</b><p>일반 공격(J) 중 특수기(K)를 누르면 즉시 캔슬 연계! 공중(W+J)·하단(S+J) 공격을 섞어보세요.</p></div></div>
-        <div class="guide-step"><span>02</span><div><b>대시 · 가드 브레이크 · EX</b><p>방향키 두 번(또는 Shift)으로 무적 회피 대시! EX 게이지 100%일 때 K로 초필살기를 발동합니다.</p></div></div>
-        <div class="guide-step"><span>03</span><div><b>4종 랜덤 맵 &amp; 구조물 기믹</b><p>발판 위에서 투사체를 피하거나 점프대·용암 열기·EX 충전 패드·엄폐물 큐브를 활용하세요.</p></div></div>
-        <div class="mini-note"><span class="mini-note-icon">✦</span><span>플랫폼 위에 올라탄 상태에서 <b>S(아래)</b>를 누르면 아래로 내려올 수 있어요!</span></div>
+        <p class="eyebrow">BRAWL GUIDE</p><h2>2~4인 대난투 규칙</h2>
+        <div class="guide-step"><span>01</span><div><b>2~4인 스톡 서바이벌</b><p>모두 2개의 목숨(스톡)으로 시작해 마지막까지 살아남는 1명이 승리! (온라인 최대 4명)</p></div></div>
+        <div class="guide-step"><span>02</span><div><b>자유 방향 · 대시 · 콤보 캔슬</b><p>이동 방향으로 시선을 바꾸며 여러 상대를 동시에 타격! 공격(J) 중 특수기(K)로 캔슬 연계하세요.</p></div></div>
+        <div class="guide-step"><span>03</span><div><b>4종 랜덤 맵 &amp; 구조물 기믹</b><p>발판, 점프대, 용암 간헐천, EX 충전 패드, 엄폐물 큐브를 활용해 난투를 유리하게 이끄세요.</p></div></div>
+        <div class="mini-note"><span class="mini-note-icon">✦</span><span>온라인 방에서는 2명 이상 모이면 방장(P1)이 <b>지금 바로 시작</b>을 누르거나 4명이 차면 자동 시작됩니다!</span></div>
         <div class="type-legend"><span class="electric">● 전기</span><span class="fire">● 불꽃</span><span class="water">● 물</span><span class="grass">● 풀</span><span class="normal">● 노말</span><span class="ghost">● 고스트</span><span class="steel">● 강철</span></div>
       </article>
     </section>
@@ -82,48 +92,32 @@
     <section class="game-section hidden" id="gamePanel">
       <div class="game-topline">
         <div class="room-meta">
-          <span class="live-pill"><i></i> LIVE</span>
+          <span class="live-pill"><i></i> BRAWL</span>
           <span>ROOM <b id="activeRoom">------</b></span>
-          <span class="round-pill" id="roundBadge">ROUND 1</span>
+          <span class="round-pill" id="roundBadge">2 STOCKS</span>
           <span class="stage-pill" id="activeStageName">GREEN MEADOW</span>
           <button class="copy-btn" id="copyRoom" type="button" aria-label="방 코드 복사">COPY</button>
         </div>
-        <button id="leaveRoom" class="leave-btn" type="button">나가기 ↗</button>
-      </div>
-
-      <div class="scoreboard arcade-hud">
-        <div class="fighter fighter-left">
-          <div class="fighter-avatar avatar-blue"><img id="selfPokemonImage" alt="내 포켓몬"></div>
-          <div class="fighter-info">
-            <div class="fighter-title-row"><b id="selfName">PLAYER</b><span class="round-pips" id="selfRounds"><i></i><i></i></span></div>
-            <small id="selfPokemonName">VOLTI · PLAYER 1</small>
-            <div class="health-track"><span id="selfHealthTrail" class="health-trail"></span><span id="selfHealth" class="health-fill blue-fill"></span></div>
-            <div class="sub-bars">
-              <div class="ex-wrap"><span class="bar-tag">EX</span><div class="ex-track" title="EX 게이지 (100% 시 K 강화 필살기)"><span id="selfEx" class="ex-fill"></span></div></div>
-              <div class="guard-wrap"><span class="bar-tag">GRD</span><div class="guard-track" title="가드 내구도"><span id="selfGuard" class="guard-fill"></span></div></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="match-clock"><small id="roundLabel">ROUND 1</small><strong id="timer">90</strong><span>BO3</span></div>
-
-        <div class="fighter fighter-right">
-          <div class="fighter-info align-right">
-            <div class="fighter-title-row align-right"><span class="round-pips" id="opponentRounds"><i></i><i></i></span><b id="opponentName">WAITING...</b></div>
-            <small id="opponentPokemonName">OPPONENT</small>
-            <div class="health-track"><span id="opponentHealthTrail" class="health-trail"></span><span id="opponentHealth" class="health-fill pink-fill"></span></div>
-            <div class="sub-bars align-right">
-              <div class="ex-wrap"><span class="bar-tag">EX</span><div class="ex-track" title="상대 EX 게이지"><span id="opponentEx" class="ex-fill"></span></div></div>
-              <div class="guard-wrap"><span class="bar-tag">GRD</span><div class="guard-track" title="상대 가드 내구도"><span id="opponentGuard" class="guard-fill"></span></div></div>
-            </div>
-          </div>
-          <div class="fighter-avatar avatar-pink"><img id="opponentPokemonImage" alt="상대 포켓몬"></div>
+        <div class="topline-right">
+          <div class="brawl-timer-pill"><small>TIME</small><strong id="timer">120</strong></div>
+          <button id="leaveRoom" class="leave-btn" type="button">나가기 ↗</button>
         </div>
       </div>
+
+      <div class="brawl-hud" id="brawlHud"></div>
 
       <div class="arena-frame">
-        <canvas id="gameCanvas" width="960" height="540" aria-label="포켓몬 실시간 대전 경기장"></canvas>
-        <div class="arena-overlay" id="arenaOverlay"><div class="overlay-card"><p class="eyebrow">WAITING FOR TRAINER</p><h2 id="overlayTitle">상대 트레이너를 기다리는 중</h2><p id="overlayText">친구가 같은 방 코드로 입장하면 대전이 시작돼.</p><div class="waiting-pulse"><i></i><i></i><i></i></div></div></div>
+        <canvas id="gameCanvas" width="960" height="540" aria-label="포켓몬 실시간 대난투 경기장"></canvas>
+        <div class="arena-overlay" id="arenaOverlay">
+          <div class="overlay-card">
+            <p class="eyebrow">WAITING FOR FIGHTERS</p>
+            <h2 id="overlayTitle">트레이너를 기다리는 중</h2>
+            <p id="overlayText">친구가 같은 방 코드로 입장하면 대난투를 시작할 수 있어.</p>
+            <div class="room-roster" id="roomRoster"></div>
+            <button id="hostStartBtn" class="btn btn-primary host-start-btn hidden" type="button">지금 바로 시작하기! ▶</button>
+            <div class="waiting-pulse"><i></i><i></i><i></i></div>
+          </div>
+        </div>
         <div class="game-toast" id="gameToast"></div>
       </div>
 
@@ -137,7 +131,7 @@
           <span><kbd>K</kbd> 특수·EX</span>
           <span><kbd>L</kbd> 가드</span>
         </div>
-        <p id="connectionHint">상대 트레이너 연결을 기다리고 있어.</p>
+        <p id="connectionHint">참가자 연결을 기다리고 있어.</p>
       </div>
 
       <div class="mobile-controls" id="mobileControls">
@@ -150,10 +144,10 @@
         </div>
       </div>
 
-      <div class="result-panel hidden" id="resultPanel"><p class="eyebrow">MATCH RESULT</p><h2 id="resultTitle">YOU WIN</h2><p id="resultText">멋진 대결이었어.</p><button id="rematchButton" class="btn btn-primary" type="button">다시 대결하기 ↻</button></div>
+      <div class="result-panel hidden" id="resultPanel"><p class="eyebrow">BRAWL RESULT</p><h2 id="resultTitle">VICTORY!</h2><p id="resultText">최후의 생존자가 되었어.</p><button id="rematchButton" class="btn btn-primary" type="button">다시 대난투하기 ↻</button></div>
     </section>
 
-    <footer class="footer"><span>POKÉ//DUEL <b>ARCADE BUILD 0.4.0</b></span><span>랜덤 스테이지 기믹 &amp; 아케이드 격투 시스템</span></footer>
+    <footer class="footer"><span>POKÉ//DUEL <b>BRAWL BUILD 0.5.0</b></span><span>2~4인 대난투 스톡 배틀 &amp; 4종 스테이지 기믹</span></footer>
   </main>
   <script type="module" src="app.js"></script>
 </body>

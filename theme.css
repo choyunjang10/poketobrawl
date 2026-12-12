@@ -1,4 +1,4 @@
-/* 도트풍 · 밝은 자연 & 아케이드 격투 테마 */
+/* 도트풍 · 밝은 자연 & 4인 대난투 아케이드 테마 */
 :root{--bg:#bfe8ff;--panel:#fff8e1;--panel2:#ffefc2;--line:#5a3b22;--muted:#7a6a55;--text:#3b2a1a;--cyan:#2f9e57;--blue:#3b86d6;--pink:#e8576b;--lime:#f2b632;--font:'Galmuri11','Pretendard',sans-serif;--display:'Galmuri9','Galmuri11',monospace}
 html{background:#bfe8ff}
 body{background:linear-gradient(#8fd2ff 0,#e8f8ff 55%,#c9ec9a 100%) fixed;font-family:var(--font);image-rendering:pixelated}
@@ -12,10 +12,10 @@ img,canvas{image-rendering:pixelated}
 .top-status,.footer,.footer b{color:#6b5a45}
 .eyebrow{color:#2f9e57;letter-spacing:1px}
 .hero h1{letter-spacing:-1px;font-weight:700}.hero h1 span{color:#2f9e57;text-shadow:3px 3px 0 #fff8e1}
-.hero-desc,.select-help,.hint,.guide-step p,.message,.room-meta,.game-bottomline,.fighter-info small,.match-clock small,.stick-area,.overlay-card p:not(.eyebrow),.result-panel p:not(.eyebrow){color:#6b5a45}
+.hero-desc,.select-help,.hint,.guide-step p,.message,.room-meta,.game-bottomline,.stick-area,.overlay-card p:not(.eyebrow),.result-panel p:not(.eyebrow){color:#6b5a45}
 .hero-glow{background:radial-gradient(circle,rgba(255,243,168,.9),rgba(255,243,168,0) 68%)}
-.panel,.scoreboard,.result-panel{background:#fff8e1;border:4px solid var(--line);border-radius:0;box-shadow:6px 6px 0 rgba(90,59,34,.35)}
-.panel h2,.field-label,.room-meta b,.match-clock strong,.fighter-info b{color:var(--text)}
+.panel,.result-panel{background:#fff8e1;border:4px solid var(--line);border-radius:0;box-shadow:6px 6px 0 rgba(90,59,34,.35)}
+.panel h2,.field-label,.room-meta b{color:var(--text)}
 .step-tag,.selected-tag{color:#5a3b22;background:#ffe9a8;border:2px solid var(--line);border-radius:0}
 .field{background:#fff;color:var(--text);border:3px solid var(--line);border-radius:0}
 .field::placeholder{color:#a8977f}
@@ -54,37 +54,50 @@ img,canvas{image-rendering:pixelated}
 .copy-btn,.leave-btn{color:#5a3b22;border:2px solid var(--line);border-radius:0;background:#ffe9a8}
 .copy-btn:hover,.leave-btn:hover{color:#3b2a1a;background:#ffd35a}
 
-.arcade-hud{background:linear-gradient(180deg,#fff9e6 0,#ffefc2 100%)}
-.fighter-avatar{border-radius:0}
-.avatar-blue,.fighter-left .fighter-avatar{background:#d6ecff;border:3px solid #3b86d6;color:#3b86d6}
-.avatar-pink,.fighter-right .fighter-avatar{background:#ffdbe0;border:3px solid #e8576b;color:#e8576b}
-.fighter-title-row{display:flex;align-items:center;gap:8px}
-.fighter-title-row.align-right{justify-content:flex-end}
-.round-pips{display:inline-flex;gap:4px}
-.round-pips i{display:inline-block;width:12px;height:12px;background:#e4d5b7;border:2px solid var(--line)}
-.round-pips i.won{background:#f2b632;box-shadow:0 0 8px rgba(242,182,50,.9)}
+.topline-right{display:flex;align-items:center;gap:10px}
+.brawl-timer-pill{display:flex;align-items:center;gap:8px;padding:4px 12px;background:#fff8e1;border:3px solid var(--line);box-shadow:3px 3px 0 rgba(90,59,34,.25)}
+.brawl-timer-pill small{font-size:10px;font-weight:800;color:#7a6a55}
+.brawl-timer-pill strong{font-family:var(--display);font-size:20px;color:#e8576b;line-height:1}
 
-.health-track{position:relative;background:#3b2a1a;border:3px solid var(--line);border-radius:0;height:18px;overflow:hidden}
+/* 2~4인 대난투 HUD 그리드 */
+.brawl-hud{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:12px}
+.brawl-card{display:flex;align-items:center;gap:10px;padding:10px;background:linear-gradient(180deg,#fff9e6 0,#ffefc2 100%);border:4px solid var(--line);box-shadow:4px 4px 0 rgba(90,59,34,.3)}
+.brawl-card.is-ko{opacity:.52;filter:grayscale(.75)}
+.brawl-card.p-1{border-color:#3b86d6}.brawl-card.p-2{border-color:#e8576b}.brawl-card.p-3{border-color:#2f9e57}.brawl-card.p-4{border-color:#8b5cf6}
+.brawl-avatar{width:46px;height:46px;flex:0 0 46px;background:#fff;border:3px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.brawl-avatar img{width:100%;height:100%;object-fit:contain}
+.brawl-info{flex:1;min-width:0}
+.brawl-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:2px}
+.brawl-name{font-size:13px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brawl-tag{font-size:10px;font-weight:800;padding:1px 5px;color:#fff;background:#3b86d6}
+.brawl-card.p-2 .brawl-tag{background:#e8576b}.brawl-card.p-3 .brawl-tag{background:#2f9e57}.brawl-card.p-4 .brawl-tag{background:#8b5cf6}
+.brawl-sub{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#6b5a45;margin-bottom:4px}
+.stock-pips{display:inline-flex;gap:3px}
+.stock-pips i{display:inline-block;width:9px;height:9px;background:#e4d5b7;border:2px solid var(--line)}
+.stock-pips i.alive{background:#f2b632}
+
+.health-track{position:relative;background:#3b2a1a;border:2px solid var(--line);border-radius:0;height:13px;overflow:hidden}
 .health-trail{position:absolute;top:0;bottom:0;left:0;width:100%;background:#ffe066;transition:width .55s ease-out}
-.fighter-right .health-trail{left:auto;right:0}
-.health-fill{position:relative;z-index:1;border-radius:0;height:100%;display:block;transition:width .12s linear}
-.blue-fill{background:repeating-linear-gradient(90deg,#3b86d6 0 6px,#2f6fb8 6px 8px)}
-.pink-fill{background:repeating-linear-gradient(90deg,#ff6f86 0 6px,#e0485f 6px 8px)}
+.health-fill{position:relative;z-index:1;border-radius:0;height:100%;display:block;transition:width .12s linear;background:#5cc45e}
+.brawl-card.p-1 .health-fill{background:#3b86d6}.brawl-card.p-2 .health-fill{background:#e8576b}.brawl-card.p-3 .health-fill{background:#2f9e57}.brawl-card.p-4 .health-fill{background:#8b5cf6}
 
-.sub-bars{display:flex;gap:8px;margin-top:6px;align-items:center}
-.sub-bars.align-right{flex-direction:row-reverse}
-.ex-wrap,.guard-wrap{display:flex;align-items:center;gap:4px}
+.sub-bars{display:flex;gap:6px;margin-top:4px;align-items:center}
+.ex-wrap,.guard-wrap{display:flex;align-items:center;gap:3px}
 .ex-wrap{flex:2}.guard-wrap{flex:1.2}
-.bar-tag{font-size:9px;font-weight:800;color:#5a3b22;letter-spacing:.3px}
-.ex-track,.guard-track{flex:1;height:9px;background:#e4d5b7;border:2px solid var(--line);overflow:hidden}
+.bar-tag{font-size:9px;font-weight:800;color:#5a3b22}
+.ex-track,.guard-track{flex:1;height:7px;background:#e4d5b7;border:2px solid var(--line);overflow:hidden}
 .ex-fill{display:block;height:100%;width:0%;background:linear-gradient(90deg,#f59e0b,#ffd84d);transition:width .15s}
 .ex-fill.ready{background:linear-gradient(90deg,#ff5e7e,#ffd84d);box-shadow:0 0 8px #ffd84d}
 .guard-fill{display:block;height:100%;width:100%;background:#6fa8ff;transition:width .12s}
 .guard-fill.low{background:#e8576b}
 
-.match-clock span{color:#c9a46a}
+/* 대기실 참가자 로스터 */
+.room-roster{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0}
+.roster-chip{padding:6px 10px;background:#fff;border:2px solid var(--line);font-size:12px;font-weight:700;color:var(--text)}
+.host-start-btn{margin-bottom:10px;padding:12px 22px;font-size:15px}
+
 .arena-frame{background:#8fd2ff;border:4px solid var(--line);border-radius:0;box-shadow:6px 6px 0 rgba(90,59,34,.35)}
-.arena-overlay{background:rgba(255,248,225,.82);backdrop-filter:none}
+.arena-overlay{background:rgba(255,248,225,.86);backdrop-filter:none}
 #overlayTitle{color:#e8576b!important;font-family:var(--display)!important;text-shadow:2px 2px 0 #fff}
 .overlay-card .eyebrow{color:#2f9e57}
 .waiting-pulse i{background:#2f9e57;border-radius:0}
@@ -100,4 +113,10 @@ kbd{background:#fff;color:#3b2a1a;border:2px solid var(--line);border-radius:0;b
 .action-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3b2a1a}
 .result-panel h2{color:#e8576b}
 .footer{border-top:3px dashed #d7bf93}
-.cpu-row{margin-top:16px;padding-top:14px;border-top:3px dashed #d7bf93}.cpu-row .field-label small{color:#8a7a62;font-weight:400}.cpu-buttons{display:flex;gap:8px}.cpu-btn{flex:1;padding:10px 0}
+.cpu-row{margin-top:16px;padding-top:14px;border-top:3px dashed #d7bf93}
+.cpu-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.cpu-row .field-label small{color:#8a7a62;font-weight:400}
+.cpu-count-pills{display:flex;gap:4px}
+.cpu-count-btn{font-family:var(--font);font-size:11px;font-weight:700;padding:4px 9px;background:#fff;color:#5a3b22;border:2px solid #d7bf93;cursor:pointer}
+.cpu-count-btn.selected{background:#d8f5c2;border-color:#2e8f4a;color:#1f6b36}
+.cpu-buttons{display:flex;gap:8px}.cpu-btn{flex:1;padding:10px 0}
